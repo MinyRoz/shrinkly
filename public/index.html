@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrinkly · URL Shortener</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>🔗 Shrinkly</h1>
+      <p>Shorten links and watch the clicks roll in.</p>
+    </header>
+
+    <form id="shorten-form" class="card">
+      <label for="url">Long URL</label>
+      <input id="url" name="url" type="url" placeholder="https://example.com/very/long/link" required />
+
+      <label for="custom">Custom alias <span class="muted">(optional)</span></label>
+      <div class="alias-row">
+        <span class="alias-prefix" id="origin-prefix">/</span>
+        <input id="custom" name="custom" type="text" placeholder="my-link" pattern="[A-Za-z0-9_-]{3,32}" />
+      </div>
+
+      <button type="submit">Shorten</button>
+      <p id="error" class="error" hidden></p>
+    </form>
+
+    <section id="result" class="card result" hidden>
+      <span class="muted">Your short link</span>
+      <div class="result-row">
+        <a id="short-link" href="#" target="_blank" rel="noopener"></a>
+        <button id="copy-btn" type="button" class="ghost">Copy</button>
+      </div>
+    </section>
+
+    <section class="links-section">
+      <div class="links-header">
+        <h2>Your links</h2>
+        <button id="refresh-btn" type="button" class="ghost">Refresh</button>
+      </div>
+      <table class="links-table">
+        <thead>
+          <tr><th>Short</th><th>Target</th><th>Clicks</th><th>Created</th><th></th></tr>
+        </thead>
+        <tbody id="links-body">
+          <tr><td colspan="5" class="muted center">No links yet — create one above.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">Built with Express + SQLite · <a href="https://github.com/">source</a></footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
