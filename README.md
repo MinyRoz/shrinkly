@@ -5,9 +5,11 @@ analytics. Create short links (with optional custom aliases) and see where your
 clicks come from — browsers, operating systems, devices, referrers, and clicks
 over time.
 
-Built with **Node.js + Express** and **SQLite** (via `better-sqlite3`). No
-external services, no build step, no framework on the frontend — just plain
-HTML/CSS/JS.
+Built with **Node.js + Express** and **SQLite** (Node's built-in `node:sqlite`).
+No external services, no native build step, no framework on the frontend — just
+plain HTML/CSS/JS.
+
+![Shrinkly home page](docs/screenshot.png)
 
 ---
 
@@ -28,12 +30,12 @@ HTML/CSS/JS.
 
 ## 🖼️ Screens
 
-| Home | Analytics |
-| --- | --- |
-| Create links and see all of them with live click counts. | Per-link dashboard with charts and a recent-clicks log. |
+The home page lets you create short links and shows all of them with live click
+counts. Each link's **Analytics** view has a per-link dashboard with totals,
+a clicks-over-time chart, breakdowns by browser / OS / device / referrer, and a
+recent-clicks log.
 
-> Tip: add real screenshots here once it's running — drop the images in a
-> `docs/` folder and reference them like `![Home](docs/home.png)`.
+![Shrinkly home page](docs/screenshot.png)
 
 ---
 
